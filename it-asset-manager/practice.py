@@ -1,7 +1,7 @@
 # 1. DATABASE SETUP
 
 import sqlite3
-
+valid_statuses = ["Secure", "Needs attention", "Unknown"]
 connection = sqlite3.connect("it_asset_manager.db")
 
 connection.execute("""
@@ -46,19 +46,35 @@ def add_device(device):
     except sqlite3.IntegrityError:
         print("Device already exists!")
 
+def update_device(asset_id, new_status):
+    connection.execute(
+        """
+        UPDATE devices
+        SET security_status = ?
+        WHERE asset_id = ?
+        """,
+        (new_status, asset_id)
+    )
+
+    connection.commit()
+    return connection.execute("SELECT changes()").fetchone()[0] > 0
+
 def view_devices():
     result = connection.execute("SELECT * FROM devices")
     return result.fetchall()
 
 
+
 # 3. TESTING
+
 
 while True:
     print("IT ASSET MANAGER")
     print("1. Search for a device")
     print("2. Add a device")
     print("3. View all registered devices")
-    print("4. Exit")
+    print("4. Update device security status")
+    print("5. Exit")
 
     choice = input("Choose an option: ")
 
@@ -94,7 +110,22 @@ while True:
             print("Security status:", device[2])
             print("--------------------")
 
+
     elif choice == "4":
+        asset_id = input("Enter asset ID: ")
+        new_status = input("Enter new security status: ")
+
+        if new_status in valid_statuses:
+            updated = update_device(asset_id, new_status)
+
+            if updated:
+                print("Device updated successfully.")
+            else:
+                print("Device not found.")
+        else:
+            print("Invalid security status.")
+
+    elif choice == "5":
         print("Goodbye!")
         break
 
