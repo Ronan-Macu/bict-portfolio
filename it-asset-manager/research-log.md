@@ -85,3 +85,48 @@ The application currently supports:
 
 Introduce SQLite to store device records permanently and retrieve them when the application starts.
 
+
+## Entry 3 — SQLite Integration (v0.2)
+
+**Date:** 29 November 2026
+
+### What I implemented
+
+Integrated SQLite into the IT Asset Manager to provide permanent device storage.
+
+The application now supports:
+
+- Creating a database and devices table.
+- Registering devices directly into SQLite.
+- Searching for devices using SQL queries.
+- Retrieving stored device information.
+- Preventing duplicate asset IDs through a primary key.
+- Handling duplicate registration errors using try and except.
+- Maintaining device records between application sessions.
+
+### Python and SQL concepts applied
+
+- SQLite database connections.
+- SQL CREATE TABLE, INSERT and SELECT statements.
+- SQL WHERE clauses.
+- Parameterised SQL queries.
+- Primary keys and database constraints.
+- SQLite commits and connection closing.
+- Python exception handling.
+
+### Design improvements
+
+- SQLite is now the application's permanent data store.
+- The temporary in-memory device list has been removed.
+- Newly registered devices receive a default security status of Unknown.
+- Duplicate asset IDs are rejected without crashing the application.
+
+### Current limitations
+
+- Device records contain only asset ID, device type and security status.
+- Device information cannot yet be updated or deleted.
+- There are no user accounts or role-based permissions.
+
+### Next development milestone
+
+Expand device management to support viewing all registered devices and updating existing device information.
