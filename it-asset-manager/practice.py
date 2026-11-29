@@ -12,6 +12,29 @@ connection.execute("""
     )
 """)
 
+columns = connection.execute(
+    "PRAGMA table_info(devices)"
+).fetchall()
+
+column_names = [column[1] for column in columns]
+
+if "operating_system" not in column_names:
+    connection.execute("""
+        ALTER TABLE devices
+        ADD COLUMN operating_system TEXT
+    """)
+
+if "assigned_employee" not in column_names:
+    connection.execute("""
+        ALTER TABLE devices
+        ADD COLUMN assigned_employee TEXT
+    """)
+
+if "last_update_date" not in column_names:
+    connection.execute("""
+        ALTER TABLE devices
+        ADD COLUMN last_update_date TEXT
+    """)
 connection.commit()
 
 
@@ -30,13 +53,23 @@ def add_device(device):
     try:
         connection.execute(
             """
-            INSERT INTO devices (asset_id, device_type, security_status)
-            VALUES (?, ?, ?)
+            INSERT INTO devices (
+                asset_id,
+                device_type,
+                security_status,
+                operating_system,
+                assigned_employee,
+                last_update_date
+            )
+            VALUES (?, ?, ?, ?, ?, ?)
             """,
             (
                 device["asset_id"],
                 device["device_type"],
-                device["security_status"]
+                device["security_status"],
+                device["operating_system"],
+                device["assigned_employee"],
+                device["last_update_date"]
             )
         )
 
@@ -82,23 +115,29 @@ while True:
         search_id = input("Enter asset ID: ")
         result = find_device(search_id)
         
-        if result is not None:
-            print("Asset ID:", result[0])
-            print("Device type:", result[1])
-            print("Security status:", result[2])
-        else:
-            print("No match found")
+        print("Asset ID:", result[0])
+        print("Device type:", result[1])
+        print("Security status:", result[2])
+        print("Operating system:", result[3])
+        print("Assigned employee:", result[4])
+        print("Last update date:", result[5])
 
-    elif choice == "2": 
+    elif choice == "2":
         asset_id = input("Enter asset ID: ")
         device_type = input("Enter device type: ")
-        
+        operating_system = input("Enter operating system: ")
+        assigned_employee = input("Enter assigned employee: ")
+        last_update_date = input("Enter last update date (YYYY-MM-DD): ")
+
         new_device = {
             "asset_id": asset_id,
             "device_type": device_type,
-            "security_status": "Unknown"
-            }
-        
+            "security_status": "Unknown",
+            "operating_system": operating_system,
+            "assigned_employee": assigned_employee,
+            "last_update_date": last_update_date
+        }
+
         add_device(new_device)
 
     elif choice == "3":
@@ -108,6 +147,9 @@ while True:
             print("Asset ID:", device[0])
             print("Device type:", device[1])
             print("Security status:", device[2])
+            print("Operating system:", device[3])
+            print("Assigned employee:", device[4])
+            print("Last update date:", device[5])
             print("--------------------")
 
 

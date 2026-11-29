@@ -206,3 +206,40 @@ The application now supports:
 ### Next development milestone
 
 Expand device records to include operating systems, assigned employees and last update dates, while improving input validation and error handling.
+
+## Entry 6 — Expanded Device Records (v0.5)
+
+**Date:** 29 November 2026
+
+### What I implemented
+
+Expanded the device database from three fields to six.
+
+The application now records:
+
+- Asset ID
+- Device type
+- Security status
+- Operating system
+- Assigned employee
+- Last update date
+
+### Python and SQL concepts applied
+
+- SQLite ALTER TABLE statements.
+- PRAGMA table_info() for inspecting database structure.
+- Conditional database migrations.
+- Expanded parameterised INSERT statements.
+- Retrieving additional database columns.
+- Working with NULL values in existing records.
+
+### Design improvements
+
+- Existing device records were preserved during the database migration.
+- New devices receive a default security status of Unknown.
+- Registration, searching and inventory viewing support all six fields.
+- Dates are stored using the YYYY-MM-DD format.
+
+### Next development milestone
+
+Improve date and input validation, and allow existing device records to be updated with the expanded information.
