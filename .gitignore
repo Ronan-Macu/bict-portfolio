@@ -1,0 +1,6 @@
+# Local SQLite databases
+*.db
+
+# Python cache files
+__pycache__/
+*.pyc
