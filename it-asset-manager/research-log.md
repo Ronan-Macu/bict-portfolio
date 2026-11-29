@@ -162,3 +162,47 @@ The application now supports basic device registration, searching and inventory 
 ### Next development milestone
 
 Implement the ability to update existing device information using SQL UPDATE statements.
+
+## Entry 5 — Device Updates and Input Validation (v0.4)
+
+**Date:** 29 November 2026
+
+### What I implemented
+
+Expanded the IT Asset Manager to support updating the security status of registered devices.
+
+The application now supports:
+
+- Updating a device's security status using its asset ID.
+- Validating security status input against three permitted values.
+- Rejecting invalid security statuses.
+- Detecting when an asset ID does not exist.
+- Confirming whether an update successfully changed a database record.
+
+### Python and SQL concepts applied
+
+- SQL UPDATE statements.
+- SQL WHERE clauses.
+- Python lists for storing permitted values.
+- Membership testing using the `in` operator.
+- Nested if statements.
+- Function return values.
+- SQLite's `changes()` function.
+- Conditional handling of successful and unsuccessful updates.
+
+### Design improvements
+
+- Security statuses are restricted to Secure, Needs attention and Unknown.
+- The application no longer reports a successful update when no matching device exists.
+- Database updates are committed to permanent storage.
+
+### Current limitations
+
+- Only security status can be updated.
+- Device operating systems, assigned employees and last update dates are not yet recorded.
+- There are no user accounts or role-based permissions.
+- Device deletion is not yet implemented.
+
+### Next development milestone
+
+Expand device records to include operating systems, assigned employees and last update dates, while improving input validation and error handling.
