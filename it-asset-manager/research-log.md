@@ -130,3 +130,35 @@ The application now supports:
 ### Next development milestone
 
 Expand device management to support viewing all registered devices and updating existing device information.
+
+## Entry 4 — View All Registered Devices (v0.3)
+
+**Date:** 29 November 2026
+
+### What I implemented
+
+Expanded the IT Asset Manager to display all registered devices stored in the SQLite database.
+
+The application now supports:
+
+- Registering new devices.
+- Searching for an individual device using its asset ID.
+- Viewing all registered devices.
+- Retrieving multiple database records using `fetchall()`.
+- Displaying device information through a command-line menu.
+
+### Python and SQL concepts applied
+
+- SQL SELECT statements.
+- SQLite `fetchall()`.
+- Iterating over database records using `for` loops.
+- Accessing tuple elements using indexes.
+- Connecting database functions to menu options.
+
+### Development progress
+
+The application now supports basic device registration, searching and inventory viewing, with records persisting between sessions.
+
+### Next development milestone
+
+Implement the ability to update existing device information using SQL UPDATE statements.
