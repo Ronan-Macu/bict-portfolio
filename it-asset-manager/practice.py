@@ -46,16 +46,19 @@ def add_device(device):
     except sqlite3.IntegrityError:
         print("Device already exists!")
 
+def view_devices():
+    result = connection.execute("SELECT * FROM devices")
+    return result.fetchall()
+
 
 # 3. TESTING
-
-
 
 while True:
     print("IT ASSET MANAGER")
     print("1. Search for a device")
     print("2. Add a device")
-    print("3. Exit")
+    print("3. View all registered devices")
+    print("4. Exit")
 
     choice = input("Choose an option: ")
 
@@ -83,6 +86,15 @@ while True:
         add_device(new_device)
 
     elif choice == "3":
+        devices = view_devices()
+
+        for device in devices:
+            print("Asset ID:", device[0])
+            print("Device type:", device[1])
+            print("Security status:", device[2])
+            print("--------------------")
+
+    elif choice == "4":
         print("Goodbye!")
         break
 
